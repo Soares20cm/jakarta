@@ -1,0 +1,8 @@
+# Exemplo de configuracao do DataSource PostgreSQL no WildFly.
+# Ajuste o caminho do JAR e a senha antes de executar em um ambiente real.
+
+deploy "CAMINHO_DO_PROJETO/target/produtos-app/WEB-INF/lib/postgresql-42.6.0.jar" --name=postgresql-42.6.0.jar --runtime-name=postgresql-42.6.0.jar --force
+
+data-source add --name=ProdutosDS --jndi-name=java:jboss/datasources/ProdutosDS --driver-name=postgresql-42.6.0.jar --connection-url=jdbc:postgresql://localhost:5432/cadastro_produtos --user-name=postgres --password=SUA_SENHA --enabled=true --use-java-context=true --jta=true
+
+/subsystem=datasources/data-source=ProdutosDS:test-connection-in-pool
